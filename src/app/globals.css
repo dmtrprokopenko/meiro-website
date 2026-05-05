@@ -64,6 +64,14 @@
   }
 }
 
+/* Font utilities — pair family + weight so browser matches the exact @font-face.
+   Defined here (not in tailwind.config) to keep family + weight in one rule. */
+@layer utilities {
+  .font-tt-regular  { font-family: 'TT Hoves Regular', sans-serif;  font-weight: 400; }
+  .font-tt-medium   { font-family: 'TT Hoves Medium', sans-serif;   font-weight: 500; }
+  .font-tt-demibold { font-family: 'TT Hoves DemiBold', sans-serif; font-weight: 600; }
+}
+
 /* Nav dropdown */
 .nav-dropdown { position: relative; }
 .nav-dropdown-trigger {
@@ -127,6 +135,84 @@
 .hero-video-btn:hover .hero-play-overlay {
   transform: translate(-50%, -50%) scale(1.1);
 }
+
+/* Pricing — animated gradient border for the "featured" plan card.
+   Two-layer background trick: solid card color clipped to padding-box on top,
+   brand gradient clipped to border-box underneath. Border itself stays
+   transparent so the gradient layer shows through at 1px thickness. */
+/* Static gradient ring rendered via ::before. Mask-composite cuts the inner
+   area so only the 1px ring remains visible. */
+.pricing-featured-card {
+  position: relative;
+}
+.pricing-featured-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(90deg, #D5FE52, #FFE0C9, #FED8E7, #DBCBFF);
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+/* Pricing comparison table — sticky first column on narrow screens */
+.pricing-compare-table .compare-cell-feature {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+}
+.pricing-compare-table .compare-row td {
+  transition: background-color 0.12s;
+}
+.pricing-compare-table .compare-row:hover td {
+  background-color: rgba(255, 255, 255, 0.02);
+}
+.pricing-compare-table .compare-row:hover .compare-cell-feature {
+  background-color: #131414;
+}
+@media (max-width: 767px) {
+  .pricing-compare-table th,
+  .pricing-compare-table td {
+    font-size: 13px;
+  }
+}
+
+/* Custom tooltip */
+.tooltip-wrap {
+  position: relative;
+  display: inline-flex;
+  cursor: pointer;
+}
+.tooltip-box {
+  display: none;
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: #2a2c2c;
+  border: 1px solid #3a3c3c;
+  color: #ced1d1;
+  font-family: 'TT Hoves Regular', sans-serif;
+  font-size: 13px;
+  line-height: 1.4;
+  padding: 6px 10px;
+  border-radius: 8px;
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 20;
+}
+.tooltip-wrap:hover .tooltip-box { display: block; }
+.tooltip-wrap svg { transition: opacity 0.15s; }
+.tooltip-wrap:hover svg { opacity: 1 !important; }
 
 @layer utilities {
   .scrollbar-hide {

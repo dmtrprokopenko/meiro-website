@@ -1,102 +1,35 @@
 /* The "Meiro is completely unlimited" banner */
 
+const GradientText = ({ children }: { children: React.ReactNode }) => (
+  <span className="bg-clip-text text-transparent bg-[linear-gradient(90deg,#D5FE52_0%,#FFE0C9_35.45%,#FED8E7_71.68%,#DBCBFF_100%)]">
+    {children}
+  </span>
+)
+
 export default function UnlimitedBanner() {
   return (
-    <section
-      style={{
-        backgroundColor: '#0e0f0f',
-        width: '100%',
-        display: 'flex',
-        flexDirection: 'row',
-        alignItems: 'center',
-        justifyContent: 'center',
-        padding: '0',
-        gap: '10px',
-      }}
-    >
-      <div
-        style={{
-          backgroundColor: '#171818',
-          borderRadius: '42px',
-          width: '1200px',
-          maxWidth: 'calc(100% - 48px)',
-          height: '174px',
-          position: 'relative',
-          overflow: 'hidden',
-          flexShrink: 0,
-        }}
-      >
-        {/* Text content — left side */}
-        <div
-          style={{
-            position: 'absolute',
-            top: '50%',
-            left: '60px',
-            transform: 'translateY(-50%)',
-            display: 'flex',
-            flexDirection: 'row',
-            alignItems: 'center',
-            gap: '70px',
-            overflow: 'hidden',
-            zIndex: 1,
-          }}
-        >
-          {/* Heading */}
-          <div
-            style={{
-              display: 'flex',
-              flexDirection: 'column',
-              alignItems: 'flex-start',
-              gap: '0',
-            }}
-          >
-            <span
-              style={{
-                fontFamily: '"TT Hoves DemiBold", sans-serif',
-                fontSize: '32px',
-                fontWeight: 400,
-                lineHeight: '140%',
-                color: '#fff',
-                whiteSpace: 'pre-wrap',
-                wordBreak: 'break-word',
-                width: '390px',
-              }}
-            >
-              Meiro is completely{'\n'}unlimited
-            </span>
-          </div>
+    <section className="px-3 md:px-6 bg-m-900 w-full flex items-center justify-center">
+      <div className="relative overflow-hidden bg-m-800 rounded-[42px] w-[1280px] max-w-full">
+        {/* Content row — stacks on mobile, side-by-side on desktop */}
+        <div className="relative z-[1] flex flex-col gap-5 px-8 py-10 md:flex-row md:items-center md:gap-[90px]">
+          <span className="flex flex-col flex-shrink-0 font-tt-demibold text-[26px] leading-[140%] text-white md:text-[32px]">
+            <span>Meiro is completely</span>
+            <GradientText>unlimited</GradientText>
+          </span>
 
-          {/* Description */}
-          <p
-            style={{
-              fontFamily: '"TT Hoves Regular", sans-serif',
-              fontSize: '18px',
-              fontWeight: 400,
-              lineHeight: '150%',
-              color: '#ced1d1',
-              maxWidth: '390px',
-              whiteSpace: 'pre-wrap',
-              wordBreak: 'break-word',
-            }}
-          >
+          <p className="m-0 max-w-[390px] font-tt-regular text-[16px] leading-[150%] text-m-100 md:text-[18px]">
             {`Don't worry about the number of quizzes and tests, questions, views, and the number of completions. Feel free!`}
           </p>
         </div>
 
-        {/* Gradient shape — right side (SVG from Framer) */}
+        {/* Decorative gradient shape — desktop only */}
         <svg
           width="811"
           height="215"
           viewBox="0 0 811 215"
           fill="none"
-          style={{
-            position: 'absolute',
-            top: '50%',
-            right: '-491px',
-            transform: 'translateY(-50%)',
-            pointerEvents: 'none',
-            zIndex: 0,
-          }}
+          aria-hidden
+          className="hidden md:block absolute top-1/2 -right-[491px] -translate-y-1/2 pointer-events-none z-0"
         >
           <path
             d="M148.911 0H811v113.976H192.042c-19.33 0-35 15.67-35 35V215H0V100.694h113.911c19.33 0 35-15.67 35-35V0Z"

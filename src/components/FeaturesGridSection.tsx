@@ -4,7 +4,7 @@ import Image from 'next/image'
 
 /* Gradient icon SVG for Score-based card — radial gradient D5FE52 → DBCBFF */
 const ScoreIcon = () => (
-  <svg width="26" height="27" viewBox="0 0 26 26.001" fill="none" style={{ flexShrink: 0 }}>
+  <svg width="26" height="27" viewBox="0 0 26 26.001" fill="none" className="flex-shrink-0">
     <defs>
       <radialGradient id="score-g" cx="8.765%" cy="11.319%" r="120.937%">
         <stop offset="0%" stopColor="#D5FE52"/>
@@ -17,7 +17,7 @@ const ScoreIcon = () => (
 
 /* Gradient icon SVG for Answer-based card — linear gradient D5FE52 → 82F9D9 */
 const AnswerIcon = () => (
-  <svg width="26" height="26" viewBox="0 0 25.9 25.9" fill="none" style={{ flexShrink: 0 }}>
+  <svg width="26" height="26" viewBox="0 0 25.9 25.9" fill="none" className="flex-shrink-0">
     <defs>
       <linearGradient id="answer-g" x1="0" x2="1" y1="0.302" y2="0.698">
         <stop offset="0%" stopColor="#D5FE52"/>
@@ -33,46 +33,15 @@ const AnswerIcon = () => (
 
 function Chip({ icon, label, soon }: { icon: string; label: string; soon?: boolean }) {
   return (
-    <div
-      style={{
-        display: 'inline-flex',
-        flexDirection: 'row',
-        alignItems: 'center',
-        gap: '10px',
-        backgroundColor: '#202222',
-        borderRadius: '14px',
-        padding: '12px 16px',
-        position: 'relative',
-        overflow: 'hidden',
-      }}
-    >
-      <div style={{ width: '20px', height: '20px', position: 'relative', flexShrink: 0 }}>
+    <div className="relative inline-flex flex-row items-center gap-2.5 px-4 py-3 rounded-[14px] bg-m-700 overflow-hidden">
+      <div className="relative w-5 h-5 flex-shrink-0">
         <Image src={icon} alt="" fill style={{ objectFit: 'contain' }} />
       </div>
-      <span
-        style={{
-          fontFamily: '"TT Hoves Medium", sans-serif',
-          fontSize: '15px',
-          fontWeight: 400,
-          lineHeight: '20px',
-          color: '#fff',
-          whiteSpace: 'pre',
-        }}
-      >
+      <span className="font-tt-medium text-[15px] leading-5 text-white whitespace-pre">
         {label}
       </span>
       {soon && (
-        <span
-          style={{
-            position: 'absolute',
-            top: '4px',
-            right: '6px',
-            fontFamily: '"TT Hoves Medium", sans-serif',
-            fontSize: '9px',
-            lineHeight: '12px',
-            color: 'rgb(255, 124, 124)',
-          }}
-        >
+        <span className="absolute top-1 right-1.5 font-tt-medium text-[9px] leading-3 text-meiro-red">
           Soon
         </span>
       )}
@@ -82,30 +51,11 @@ function Chip({ icon, label, soon }: { icon: string; label: string; soon?: boole
 
 function IntegrationChip({ icon, label }: { icon: string; label: string }) {
   return (
-    <div
-      style={{
-        display: 'inline-flex',
-        flexDirection: 'row',
-        alignItems: 'center',
-        gap: '8px',
-        backgroundColor: '#202222',
-        borderRadius: '14px',
-        padding: '12px 14px',
-      }}
-    >
-      <div style={{ width: '24px', height: '24px', position: 'relative', flexShrink: 0 }}>
+    <div className="inline-flex flex-row items-center gap-2 px-3.5 py-3 rounded-[14px] bg-m-700">
+      <div className="relative w-6 h-6 flex-shrink-0">
         <Image src={icon} alt="" fill style={{ objectFit: 'contain' }} />
       </div>
-      <span
-        style={{
-          fontFamily: '"TT Hoves Medium", sans-serif',
-          fontSize: '15px',
-          fontWeight: 400,
-          lineHeight: '120%',
-          color: '#fff',
-          whiteSpace: 'pre',
-        }}
-      >
+      <span className="font-tt-medium text-[15px] leading-[120%] text-white whitespace-pre">
         {label}
       </span>
     </div>
@@ -114,153 +64,67 @@ function IntegrationChip({ icon, label }: { icon: string; label: string }) {
 
 function SmallChip({ label }: { label: string }) {
   return (
-    <div
-      style={{
-        display: 'inline-flex',
-        alignItems: 'center',
-        backgroundColor: '#202222',
-        borderRadius: '14px',
-        padding: '8px 14px',
-        height: '36px',
-      }}
-    >
-      <span
-        style={{
-          fontFamily: '"TT Hoves Medium", sans-serif',
-          fontSize: '15px',
-          fontWeight: 400,
-          lineHeight: '20px',
-          color: '#fff',
-          whiteSpace: 'pre',
-        }}
-      >
+    <div className="inline-flex items-center h-9 px-3.5 py-2 rounded-[14px] bg-m-700">
+      <span className="font-tt-medium text-[15px] leading-5 text-white whitespace-pre">
         {label}
       </span>
     </div>
   )
 }
 
-const CARD_BG = '#171818'
-const CARD_RADIUS = '30px'
+/* Shared classes — desktop card, mobile card, headings */
+const CARD_DESKTOP = 'flex flex-col items-start bg-m-800 rounded-[30px] px-[30px] pt-[25px] pb-[30px]'
+const CARD_DESKTOP_NO_PB = 'flex flex-col items-start bg-m-800 rounded-[30px] px-[30px] pt-[25px]'
+const CARD_MOBILE = 'flex flex-col bg-m-800 rounded-3xl px-6 pt-[22px] pb-6'
+const H_DESKTOP = 'font-tt-demibold text-[24px] leading-[140%] text-white m-0'
+const H_MOBILE = 'font-tt-demibold text-[20px] leading-[140%] text-white m-0'
+const P_DESKTOP = 'font-tt-regular text-[17px] leading-[145%] text-m-100 m-0'
+const P_MOBILE = 'font-tt-regular text-[15px] leading-[145%] text-m-100 m-0'
 
 export default function FeaturesGridSection() {
   return (
     <section
       id="platform"
-      style={{
-        backgroundColor: '#0e0f0f',
-        width: '100%',
-        display: 'flex',
-        flexDirection: 'column',
-        alignItems: 'center',
-        gap: '40px',
-        padding: '100px 0 0',
-      }}
+      className="px-3 md:px-6 bg-m-900 w-full flex flex-col items-center gap-10 pt-[120px]"
     >
-      <div
-        style={{
-          width: '1200px',
-          maxWidth: 'calc(100% - 48px)',
-          display: 'flex',
-          flexDirection: 'column',
-          alignItems: 'flex-start',
-          gap: '50px',
-        }}
-      >
+      <div className="w-[1280px] max-w-full flex flex-col items-start gap-[50px]">
         {/* Heading */}
-        <h2
-          style={{
-            fontFamily: '"TT Hoves DemiBold", sans-serif',
-            fontSize: '40px',
-            fontWeight: 400,
-            lineHeight: '140%',
-            color: '#fff',
-            margin: 0,
-          }}
-        >
+        <h2 className="font-tt-demibold text-[28px] leading-[140%] text-white m-0 md:text-[40px]">
           One platform, endless potential
           <br />
-          <span style={{ color: '#787878' }}>All features you need included</span>
+          <span className="text-m-300">All features you need included</span>
         </h2>
 
-        {/* Grid */}
-        <div
-          style={{
-            width: '100%',
-            display: 'flex',
-            flexDirection: 'column',
-            alignItems: 'flex-start',
-            gap: '28px',
-          }}
-        >
+        {/* Desktop Grid */}
+        <div className="hidden lg:flex flex-col items-start gap-6 w-full">
           {/* Row 1: Score-based + Answer-based */}
-          <div style={{ display: 'flex', flexDirection: 'row', alignItems: 'flex-start', gap: '28px', width: '100%' }}>
-            <div
-              style={{
-                flex: '1 0 0',
-                display: 'flex',
-                flexDirection: 'column',
-                alignItems: 'flex-start',
-                gap: '12px',
-                backgroundColor: CARD_BG,
-                borderRadius: CARD_RADIUS,
-                padding: '25px 30px 30px',
-              }}
-            >
-              <div style={{ display: 'flex', flexDirection: 'row', alignItems: 'center', gap: '12px', width: '100%' }}>
+          <div className="flex flex-row items-stretch gap-6 w-full">
+            <div className={`${CARD_DESKTOP} flex-1 gap-3`}>
+              <div className="flex flex-row items-center gap-3 w-full">
                 <ScoreIcon />
-                <h4 style={{ fontFamily: '"TT Hoves DemiBold", sans-serif', fontSize: '24px', fontWeight: 400, lineHeight: '140%', color: '#fff', margin: 0 }}>
-                  Score-based
-                </h4>
+                <h4 className={H_DESKTOP}>Score-based</h4>
               </div>
-              <p style={{ fontFamily: '"TT Hoves Regular", sans-serif', fontSize: '17px', fontWeight: 400, lineHeight: '145%', color: '#ced1d1', margin: 0 }}>
+              <p className={P_DESKTOP}>
                 Each question can be assigned points for a correct answer, and the results are based on the number of correct answers
               </p>
             </div>
 
-            <div
-              style={{
-                flex: '1 0 0',
-                display: 'flex',
-                flexDirection: 'column',
-                alignItems: 'flex-start',
-                gap: '12px',
-                backgroundColor: CARD_BG,
-                borderRadius: CARD_RADIUS,
-                padding: '25px 30px 30px',
-              }}
-            >
-              <div style={{ display: 'flex', flexDirection: 'row', alignItems: 'center', gap: '12px', width: '100%' }}>
+            <div className={`${CARD_DESKTOP} flex-1 gap-3`}>
+              <div className="flex flex-row items-center gap-3 w-full">
                 <AnswerIcon />
-                <h4 style={{ fontFamily: '"TT Hoves DemiBold", sans-serif', fontSize: '24px', fontWeight: 400, lineHeight: '140%', color: '#fff', margin: 0 }}>
-                  Answer-based
-                </h4>
+                <h4 className={H_DESKTOP}>Answer-based</h4>
               </div>
-              <p style={{ fontFamily: '"TT Hoves Regular", sans-serif', fontSize: '17px', fontWeight: 400, lineHeight: '145%', color: '#ced1d1', margin: 0 }}>
+              <p className={P_DESKTOP}>
                 Questions won&apos;t be assigned points, and the results will be based on user responses. Suitable for personality quizzes
               </p>
             </div>
           </div>
 
           {/* Row 2: Six block types + Lead form */}
-          <div style={{ display: 'flex', flexDirection: 'row', alignItems: 'flex-start', gap: '28px', width: '100%' }}>
-            <div
-              style={{
-                width: '480px',
-                flexShrink: 0,
-                display: 'flex',
-                flexDirection: 'column',
-                alignItems: 'flex-start',
-                gap: '25px',
-                backgroundColor: CARD_BG,
-                borderRadius: CARD_RADIUS,
-                padding: '25px 30px 30px',
-              }}
-            >
-              <h4 style={{ fontFamily: '"TT Hoves DemiBold", sans-serif', fontSize: '24px', fontWeight: 400, lineHeight: '140%', color: '#fff', margin: 0 }}>
-                Six types of blocks
-              </h4>
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px' }}>
+          <div className="flex flex-row items-stretch gap-6 w-full">
+            <div className={`${CARD_DESKTOP} w-[530px] flex-shrink-0 gap-[25px]`}>
+              <h4 className={H_DESKTOP}>Six types of blocks</h4>
+              <div className="flex flex-wrap gap-2.5">
                 <Chip icon="/images/icon-single-choice.svg" label="Single choice" />
                 <Chip icon="/images/icon-multiple-choice.svg" label="Multiple choice" />
                 <Chip icon="/images/icon-lead-form.svg" label="Lead form" />
@@ -270,22 +134,9 @@ export default function FeaturesGridSection() {
               </div>
             </div>
 
-            <div
-              style={{
-                flex: '1 0 0',
-                display: 'flex',
-                flexDirection: 'column',
-                alignItems: 'flex-start',
-                gap: '25px',
-                backgroundColor: CARD_BG,
-                borderRadius: CARD_RADIUS,
-                padding: '25px 30px 30px',
-              }}
-            >
-              <h4 style={{ fontFamily: '"TT Hoves DemiBold", sans-serif', fontSize: '24px', fontWeight: 400, lineHeight: '140%', color: '#fff', margin: 0 }}>
-                Fully-equipped lead form
-              </h4>
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px' }}>
+            <div className={`${CARD_DESKTOP} flex-1 gap-[25px]`}>
+              <h4 className={H_DESKTOP}>Fully-equipped lead form</h4>
+              <div className="flex flex-wrap gap-2.5">
                 <Chip icon="/images/icon-name.svg" label="Name" />
                 <Chip icon="/images/icon-email.svg" label="Email" />
                 <Chip icon="/images/icon-phone.svg" label="Phone number" />
@@ -301,38 +152,11 @@ export default function FeaturesGridSection() {
           </div>
 
           {/* Row 3: Embedding + Custom domains */}
-          <div style={{ display: 'flex', flexDirection: 'row', alignItems: 'flex-start', gap: '28px', width: '100%' }}>
+          <div className="flex flex-row items-stretch gap-6 w-full">
             {/* Embedding card */}
-            <div
-              style={{
-                flex: '1 0 0',
-                display: 'flex',
-                flexDirection: 'column',
-                alignItems: 'flex-start',
-                gap: '25px',
-                backgroundColor: CARD_BG,
-                borderRadius: CARD_RADIUS,
-                padding: '25px 30px 0',
-                height: '310px',
-                overflow: 'hidden',
-                position: 'relative',
-              }}
-            >
-              <h4 style={{ fontFamily: '"TT Hoves DemiBold", sans-serif', fontSize: '24px', fontWeight: 400, lineHeight: '140%', color: '#fff', margin: 0, flexShrink: 0, position: 'relative', zIndex: 1 }}>
-                Embedding
-              </h4>
-              <div
-                style={{
-                  position: 'absolute',
-                  bottom: 0,
-                  left: '16px',
-                  right: '-7px',
-                  top: '79px',
-                  overflow: 'hidden',
-                  borderRadius: '12px 12px 0 0',
-                  zIndex: 1,
-                }}
-              >
+            <div className={`${CARD_DESKTOP_NO_PB} flex-1 gap-[25px] h-[310px] overflow-hidden relative`}>
+              <h4 className={`${H_DESKTOP} flex-shrink-0 relative z-[1]`}>Embedding</h4>
+              <div className="absolute bottom-0 left-4 -right-[7px] top-[79px] overflow-hidden rounded-t-xl z-[1]">
                 <Image
                   src="/images/feature-embed.webp"
                   alt="Embedding"
@@ -343,39 +167,9 @@ export default function FeaturesGridSection() {
             </div>
 
             {/* Custom domains card */}
-            <div
-              style={{
-                flex: '1 0 0',
-                display: 'flex',
-                flexDirection: 'column',
-                alignItems: 'flex-start',
-                gap: '25px',
-                backgroundColor: CARD_BG,
-                borderRadius: CARD_RADIUS,
-                padding: '25px 30px 0',
-                height: '310px',
-                overflow: 'hidden',
-                position: 'relative',
-              }}
-            >
-              <h4 style={{ fontFamily: '"TT Hoves DemiBold", sans-serif', fontSize: '24px', fontWeight: 400, lineHeight: '140%', color: '#fff', margin: 0, flexShrink: 0 }}>
-                Custom domains
-              </h4>
-              {/* Custom domains UI illustration */}
-              <div
-                style={{
-                  position: 'absolute',
-                  bottom: 0,
-                  left: 0,
-                  right: 0,
-                  top: '79px',
-                  overflow: 'hidden',
-                  borderRadius: '12px 12px 0 0',
-                  border: '1px solid #2e3030',
-                  backgroundColor: '#171818',
-                  margin: '0 0 0 0',
-                }}
-              >
+            <div className={`${CARD_DESKTOP_NO_PB} flex-1 gap-[25px] h-[310px] overflow-hidden relative`}>
+              <h4 className={`${H_DESKTOP} flex-shrink-0`}>Custom domains</h4>
+              <div className="absolute bottom-0 left-0 right-0 top-[79px] overflow-hidden rounded-t-xl border border-m-600 bg-m-800">
                 {[
                   'myrd.com/quiz',
                   'quiz.mybrand.com',
@@ -384,14 +178,7 @@ export default function FeaturesGridSection() {
                 ].map((domain, i) => (
                   <div
                     key={i}
-                    style={{
-                      padding: '14px 20px',
-                      borderBottom: i < 3 ? '1px solid #2e3030' : 'none',
-                      fontFamily: '"TT Hoves Regular", sans-serif',
-                      fontSize: '14px',
-                      lineHeight: '20px',
-                      color: '#ced1d1',
-                    }}
+                    className={`px-5 py-3.5 font-tt-regular text-[14px] leading-5 text-m-100 ${i < 3 ? 'border-b border-m-600' : ''}`}
                   >
                     {domain}
                   </div>
@@ -401,29 +188,13 @@ export default function FeaturesGridSection() {
           </div>
 
           {/* Row 4: Protection + Integrations */}
-          <div style={{ display: 'flex', flexDirection: 'row', alignItems: 'flex-start', gap: '28px', width: '100%' }}>
-            {/* Protection against retries card */}
-            <div
-              style={{
-                width: '34%',
-                flexShrink: 0,
-                display: 'flex',
-                flexDirection: 'column',
-                alignItems: 'flex-start',
-                gap: '20px',
-                backgroundColor: CARD_BG,
-                borderRadius: CARD_RADIUS,
-                padding: '25px 30px 30px',
-              }}
-            >
-              <h4 style={{ fontFamily: '"TT Hoves DemiBold", sans-serif', fontSize: '24px', fontWeight: 400, lineHeight: '140%', color: '#fff', margin: 0 }}>
-                Protection against retries
-              </h4>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', width: '100%' }}>
-                <span style={{ fontFamily: '"TT Hoves Regular", sans-serif', fontSize: '16px', lineHeight: '24px', color: '#fff' }}>
-                  Based on
-                </span>
-                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
+          <div className="flex flex-row items-stretch gap-6 w-full">
+            {/* Protection against retries */}
+            <div className={`${CARD_DESKTOP} w-[34%] flex-shrink-0 gap-5`}>
+              <h4 className={H_DESKTOP}>Protection against retries</h4>
+              <div className="flex flex-col gap-3 w-full">
+                <span className="font-tt-regular text-[16px] leading-6 text-white">Based on</span>
+                <div className="flex flex-wrap gap-2">
                   <SmallChip label="Fingerprint" />
                   <SmallChip label="User IP" />
                   <SmallChip label="User-Agent" />
@@ -431,28 +202,121 @@ export default function FeaturesGridSection() {
               </div>
             </div>
 
-            {/* Integrations card */}
-            <div
-              style={{
-                flex: '1 0 0',
-                alignSelf: 'stretch',
-                display: 'flex',
-                flexDirection: 'column',
-                alignItems: 'flex-start',
-                gap: '25px',
-                backgroundColor: CARD_BG,
-                borderRadius: CARD_RADIUS,
-                padding: '25px 30px 30px',
-              }}
-            >
-              <h4 style={{ fontFamily: '"TT Hoves DemiBold", sans-serif', fontSize: '24px', fontWeight: 400, lineHeight: '140%', color: '#fff', margin: 0 }}>
-                Integrations
-              </h4>
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px' }}>
+            {/* Integrations */}
+            <div className={`${CARD_DESKTOP} flex-1 gap-[25px]`}>
+              <h4 className={H_DESKTOP}>Integrations</h4>
+              <div className="flex flex-wrap gap-2.5">
                 <IntegrationChip icon="/images/icon-google-sheets.svg" label="Google Sheets" />
                 <IntegrationChip icon="/images/icon-webhook.svg" label="Webhook" />
                 <IntegrationChip icon="/images/icon-zapier.svg" label="Zapier" />
+                <IntegrationChip icon="/images/icon-make.svg" label="Make" />
+                <IntegrationChip icon="/images/icon-email.svg" label="Email" />
+                <IntegrationChip icon="/images/icon-gtm.svg" label="Google Tag Manager" />
               </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Mobile: stacked cards */}
+        <div className="flex lg:hidden flex-col gap-4 w-full">
+          {/* Score-based */}
+          <div className={`${CARD_MOBILE} gap-3`}>
+            <div className="flex items-center gap-3">
+              <ScoreIcon />
+              <h4 className={H_MOBILE}>Score-based</h4>
+            </div>
+            <p className={P_MOBILE}>
+              Each question can be assigned points for a correct answer, and the results are based on the number of correct answers
+            </p>
+          </div>
+
+          {/* Answer-based */}
+          <div className={`${CARD_MOBILE} gap-3`}>
+            <div className="flex items-center gap-3">
+              <AnswerIcon />
+              <h4 className={H_MOBILE}>Answer-based</h4>
+            </div>
+            <p className={P_MOBILE}>
+              Questions won&apos;t be assigned points, and the results will be based on user responses. Suitable for personality quizzes
+            </p>
+          </div>
+
+          {/* Six types of blocks */}
+          <div className={`${CARD_MOBILE} gap-5`}>
+            <h4 className={H_MOBILE}>Six types of blocks</h4>
+            <div className="flex flex-wrap gap-2.5">
+              <Chip icon="/images/icon-single-choice.svg" label="Single choice" />
+              <Chip icon="/images/icon-multiple-choice.svg" label="Multiple choice" />
+              <Chip icon="/images/icon-lead-form.svg" label="Lead form" />
+              <Chip icon="/images/icon-result.svg" label="Result" />
+              <Chip icon="/images/icon-picture-choice.svg" label="Picture choice" soon />
+              <Chip icon="/images/icon-fill-gaps.svg" label="Fill in the gaps" soon />
+            </div>
+          </div>
+
+          {/* Fully-equipped lead form */}
+          <div className={`${CARD_MOBILE} gap-5`}>
+            <h4 className={H_MOBILE}>Fully-equipped lead form</h4>
+            <div className="flex flex-wrap gap-2.5">
+              <Chip icon="/images/icon-name.svg" label="Name" />
+              <Chip icon="/images/icon-email.svg" label="Email" />
+              <Chip icon="/images/icon-phone.svg" label="Phone number" />
+              <Chip icon="/images/icon-text-field.svg" label="Text field" />
+              <Chip icon="/images/icon-number.svg" label="Number" />
+              <Chip icon="/images/icon-country.svg" label="Country" />
+              <Chip icon="/images/icon-link.svg" label="Link" />
+              <Chip icon="/images/icon-hidden-field.svg" label="Hidden field" />
+              <Chip icon="/images/icon-privacy.svg" label="Privacy" />
+              <Chip icon="/images/icon-recaptcha.svg" label="reCAPTCHA" />
+            </div>
+          </div>
+
+          {/* Embedding */}
+          <div className="bg-m-800 rounded-3xl px-6 pt-[22px] h-[280px] overflow-hidden relative">
+            <h4 className={`${H_MOBILE} relative z-[1]`}>Embedding</h4>
+            <div className="absolute bottom-0 left-3 -right-1 top-[68px] overflow-hidden rounded-t-xl z-[1]">
+              <Image src="/images/feature-embed.webp" alt="Embedding" fill style={{ objectFit: 'cover', objectPosition: 'top left' }} />
+            </div>
+          </div>
+
+          {/* Custom domains */}
+          <div className="bg-m-800 rounded-3xl px-6 pt-[22px] h-[280px] overflow-hidden relative">
+            <h4 className={H_MOBILE}>Custom domains</h4>
+            <div className="absolute bottom-0 left-0 right-0 top-[68px] overflow-hidden rounded-t-xl border border-m-600 bg-m-800">
+              {['myrd.com/quiz', 'quiz.mybrand.com', 'mybrand.com/tests/onboarding', 'mybrand.meiro.cc/challenge'].map((domain, i) => (
+                <div
+                  key={i}
+                  className={`px-4 py-3 font-tt-regular text-[13px] leading-5 text-m-100 ${i < 3 ? 'border-b border-m-600' : ''}`}
+                >
+                  {domain}
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Protection against retries */}
+          <div className={`${CARD_MOBILE} gap-5`}>
+            <h4 className={H_MOBILE}>Protection against retries</h4>
+            <div className="flex flex-col gap-3">
+              <span className="font-tt-regular text-[15px] leading-6 text-white">Based on</span>
+              <div className="flex flex-wrap gap-2">
+                <SmallChip label="Fingerprint" />
+                <SmallChip label="User IP" />
+                <SmallChip label="User-Agent" />
+              </div>
+            </div>
+          </div>
+
+          {/* Integrations */}
+          <div className={`${CARD_MOBILE} gap-5`}>
+            <h4 className={H_MOBILE}>Integrations</h4>
+            <div className="flex flex-wrap gap-2.5">
+              <IntegrationChip icon="/images/icon-google-sheets.svg" label="Google Sheets" />
+              <IntegrationChip icon="/images/icon-webhook.svg" label="Webhook" />
+              <IntegrationChip icon="/images/icon-zapier.svg" label="Zapier" />
+              <IntegrationChip icon="/images/icon-make.svg" label="Make" />
+              <IntegrationChip icon="/images/icon-email.svg" label="Email" />
+              <IntegrationChip icon="/images/icon-gtm.svg" label="Google Tag Manager" />
             </div>
           </div>
         </div>

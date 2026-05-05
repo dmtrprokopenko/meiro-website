@@ -19,9 +19,13 @@ const config: Config = {
         'lime-100': '#E4FF8F',
         'lime-300': '#C0EF2A',
         'meiro-red': '#FF7C7C',
+        'tp-green': '#00B67A',
+        'g2-red': '#FF492C',
       },
       fontFamily: {
         hoves: ['"TT Hoves"', 'sans-serif'],
+        // font-tt-regular / font-tt-medium / font-tt-demibold defined as
+        // utility classes in globals.css to keep family + weight together.
       },
       fontSize: {
         'h1': ['50px', { lineHeight: '140%' }],
@@ -41,6 +45,7 @@ const config: Config = {
       },
       maxWidth: {
         'container': '1200px',
+        'container-lg': '1280px',
       },
       borderRadius: {
         '4xl': '32px',
