@@ -30,3 +30,4 @@ next-env.d.ts
 # Misc
 .mcp.json
 marketing-page.html
+.vercel
